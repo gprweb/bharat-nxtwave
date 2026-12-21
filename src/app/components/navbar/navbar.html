@@ -1,0 +1,155 @@
+
+<header class="navbar">
+  <div class="navbar-container">
+
+    <!-- Brand -->
+    <a routerLink="/" class="navbar-logo" (click)="closeMenu()">
+      <img
+        src="/images/bharat-nxtwave-logo.png"
+        alt="Bharat NxtWave Logo"
+        class="brand-logo"
+      >
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+
+      <a routerLink="/" class="nav-link">Home</a>
+      <a routerLink="/about-us" class="nav-link">About Us</a>
+
+      <div
+        class="services-dropdown"
+        [class.open]="isServicesOpen"
+        (mouseenter)="openServicesMenu()"
+        (mouseleave)="closeServicesMenu()"
+      >
+        <a
+  routerLink="/our-services"
+  class="nav-link services-trigger"
+  (click)="closeMenu()"
+>
+  Services <span class="dropdown-arrow">⌄</span>
+</a>
+
+        <div class="mega-menu">
+          <div class="mega-intro">
+            <span>OUR EXPERTISE</span>
+            <h3>Everything your business needs to move forward.</h3>
+            <a routerLink="/our-services" (click)="closeMenu()">Explore all services →</a>
+          </div>
+
+          <div class="mega-column">
+            <h3>Business Setup</h3>
+            <a routerLink="/our-services" (click)="closeMenu()">Company Registration</a>
+            <a routerLink="/our-services" (click)="closeMenu()">LLP Registration</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Private Limited Company</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Business Licensing</a>
+          </div>
+
+          <div class="mega-column">
+            <h3>Startup Support</h3>
+            <a routerLink="/our-services" (click)="closeMenu()">Startup Registration</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Startup India Support</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Business Planning</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Entrepreneur Guidance</a>
+          </div>
+
+          <div class="mega-column">
+            <h3>Finance & Funding</h3>
+            <a routerLink="/our-services" (click)="closeMenu()">Funding Assistance</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Business Loans</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Financial Consulting</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Project Reports</a>
+          </div>
+
+          <div class="mega-column">
+            <h3>Tax & Compliance</h3>
+            <a routerLink="/our-services" (click)="closeMenu()">GST Registration</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Income Tax Support</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Accounting Services</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Legal Compliance</a>
+          </div>
+
+          <div class="mega-column">
+            <h3>Business Growth</h3>
+            <a routerLink="/our-services" (click)="closeMenu()">Digital Marketing</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Business Consulting</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Brand Development</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Business Expansion</a>
+          </div>
+        </div>
+      </div>
+
+      <a routerLink="/blogs" class="nav-link">Blogs</a>
+
+    </nav>
+
+    <!-- Desktop CTA -->
+    <a routerLink="/" fragment="contact" class="navbar-cta">
+      Talk to Expert <span>↗</span>
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="mobile-menu-btn"
+      type="button"
+      (click)="toggleMenu()"
+      [class.active]="isMenuOpen"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile Navigation -->
+  @if (isMenuOpen) {
+    <div class="mobile-nav">
+
+      <a routerLink="/" (click)="closeMenu()">Home</a>
+      <a routerLink="/about-us" (click)="closeMenu()">About Us</a>
+
+      <div class="mobile-services">
+        <div class="mobile-services-heading">
+  <a
+    routerLink="/our-services"
+    (click)="closeMenu()"
+  >
+    Services
+  </a>
+
+  <button
+    type="button"
+    class="mobile-services-trigger"
+    (click)="toggleServicesMenu()"
+    [attr.aria-expanded]="isServicesOpen"
+  >
+    {{ isServicesOpen ? '−' : '+' }}
+  </button>
+  
+</div>
+
+        @if (isServicesOpen) {
+          <div class="mobile-services-list">
+            <a routerLink="/our-services" (click)="closeMenu()">Business Setup</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Startup Support</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Finance & Funding</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Tax & Compliance</a>
+            <a routerLink="/our-services" (click)="closeMenu()">Business Growth</a>
+          </div>
+        }
+      </div>
+
+      <a routerLink="/blogs" (click)="closeMenu()">Blogs</a>
+
+      <a routerLink="/" fragment="contact" class="mobile-cta" (click)="closeMenu()">
+        Talk to Expert <span>↗</span>
+      </a>
+
+    </div>
+  }
+
+</header>
