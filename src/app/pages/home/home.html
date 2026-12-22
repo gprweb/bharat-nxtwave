@@ -652,10 +652,12 @@
 
 
 <!-- GOOGLE REVIEWS SECTION -->
+<!-- CUSTOMER REVIEWS SECTION -->
 <section class="google-reviews-section" id="reviews">
 
   <div class="reviews-container">
 
+    <!-- SECTION HEADING -->
     <div class="reviews-heading">
       <span class="reviews-tag">TRUST & CREDIBILITY</span>
 
@@ -664,75 +666,138 @@
         <span>Biggest Achievement.</span>
       </h2>
 
-      <p>
+      <!-- <p>
         Every business journey matters to us.
         Discover genuine experiences and feedback
         shared by our customers.
-      </p>
+      </p> -->
     </div>
 
-    <div class="reviews-layout">
+    <!-- CUSTOMER REVIEWS -->
+    <div class="customer-reviews-area">
 
-      <div class="reviews-main-card">
+      <div class="customer-reviews-heading">
+        <!-- <span class="reviews-tag">CUSTOMER EXPERIENCES</span>
+        <h3>Customer Reviews</h3> -->
+        <p>Real feedback shared by customers of BharatNXT Wave.</p>
+      </div>
 
-        <div class="google-brand">
-          <span class="google-g">G</span>
-          <div>
-            <h3>Google Business Profile</h3>
-            <p>Explore our customer feedback</p>
-          </div>
-        </div>
+      <!-- APPROVED REVIEW CARDS -->
+      <div class="customer-review-grid">
 
-        <div class="reviews-stars" aria-label="Google Reviews">
-          ★★★★★
-        </div>
+        @for (review of customerReviews; track $index) {
+          <article class="customer-review-card">
 
-        <h3>Have You Experienced Our Services?</h3>
+            <div class="customer-review-stars">
+              <span>{{ '★'.repeat(review.rating) }}</span>
+              <span class="empty-stars">{{ '★'.repeat(5 - review.rating) }}</span>
+            </div>
 
-        <p>
-          Your feedback helps us improve and serve
-          businesses better. Visit our official
-          Google Business Profile to explore customer
-          reviews or share your experience.
-        </p>
+            <p class="customer-review-text">
+              "{{ review.review }}"
+            </p>
 
-        <a
-          href="https://share.google/h5QI5RthnYM7pKmG1"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="google-reviews-btn"
-        >
-          Explore Google Reviews
-          <span>↗</span>
-        </a>
+            <div class="customer-review-author">
+              <div class="review-avatar">
+                {{ review.name.charAt(0).toUpperCase() }}
+              </div>
+
+              <strong>{{ review.name }}</strong>
+            </div>
+
+          </article>
+        }
+
+        @if (customerReviews.length === 0) {
+          <p class="no-customer-reviews">
+            Customer experiences will appear here once approved.
+          </p>
+        }
 
       </div>
 
-      <div class="reviews-benefits">
+      <!-- SUBMIT REVIEW FORM -->
+      <div class="customer-review-form-panel">
 
-        <div class="review-benefit-card">
-          <span class="benefit-icon">✦</span>
-          <div>
-            <h3>Customer First</h3>
-            <p>We value every customer and their experience.</p>
-          </div>
+        <div class="customer-review-form-heading">
+          <h3>Share Your Experience</h3>
+          <p>
+            Your feedback helps other businesses discover our services.
+          </p>
         </div>
 
-        <div class="review-benefit-card">
-          <span class="benefit-icon">◇</span>
-          <div>
-            <h3>Open Feedback</h3>
-            <p>Explore customer feedback on our Google profile.</p>
-          </div>
-        </div>
+        <form (submit)="onReviewSubmit($event)">
 
-        <div class="review-benefit-card">
-          <span class="benefit-icon">↗</span>
-          <div>
-            <h3>Continuous Growth</h3>
-            <p>Your feedback inspires us to keep improving.</p>
+          <div class="contact-field">
+            <label for="review-name">Your Name</label>
+            <input
+              type="text"
+              id="review-name"
+              name="reviewName"
+              placeholder="Enter your name"
+              required
+            >
           </div>
-        </div>
+
+          <div class="contact-field">
+            <label for="review-email">Email Address (Optional)</label>
+            <input
+              type="email"
+              id="review-email"
+              name="reviewEmail"
+              placeholder="Enter your email"
+            >
+          </div>
+
+          <div class="contact-field">
+            <label for="review-rating">Your Rating</label>
+            <select
+              id="review-rating"
+              name="rating"
+              required
+            >
+              <option value="" disabled selected>
+                Select your rating
+              </option>
+              <option value="5">★★★★★ - Excellent</option>
+              <option value="4">★★★★ - Very Good</option>
+              <option value="3">★★★ - Good</option>
+              <option value="2">★★ - Fair</option>
+              <option value="1">★ - Needs Improvement</option>
+            </select>
+          </div>
+
+          <div class="contact-field">
+            <label for="review-text">Your Review</label>
+            <textarea
+              id="review-text"
+              name="reviewText"
+              rows="4"
+              placeholder="Share your experience with us..."
+              required
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="contact-submit-btn"
+            [disabled]="isReviewSubmitting"
+          >
+            {{ isReviewSubmitting ? 'Submitting...' : 'Submit Review' }}
+            <span>→</span>
+          </button>
+
+          @if (reviewMessage) {
+            <p class="review-form-message" aria-live="polite">
+              {{ reviewMessage }}
+            </p>
+          }
+
+          <p class="contact-form-note">
+            Reviews are published after admin approval.
+          </p>
+
+        </form>
 
       </div>
 
@@ -741,7 +806,6 @@
   </div>
 
 </section>
-
 
 <!-- PREMIUM CONTACT SECTION -->
 <section class="contact-section" id="contact">
