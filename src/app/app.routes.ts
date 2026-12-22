@@ -11,6 +11,7 @@ import { CertificateRegistration } from './pages/certificate-registration/certif
 import { GovernmentGrants } from './pages/government-grants/government-grants';
 import { PrivateLending } from './pages/private-lending/private-lending';
 import { DigitalMarketing } from './pages/digital-marketing/digital-marketing';
+import { ContactUs } from './pages/contact-us/contact-us';
 
 export const routes: Routes = [
   {
@@ -53,6 +54,10 @@ export const routes: Routes = [
 {
   path: 'digital-marketing',
   component: DigitalMarketing
+},
+{
+  path: 'contact-us',
+  component: ContactUs
 },
   {
     path: '**',

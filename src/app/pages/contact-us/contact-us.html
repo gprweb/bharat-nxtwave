@@ -1,0 +1,264 @@
+
+<main class="contact-page">
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <div class="contact-hero-content">
+      <span class="section-tag">CONTACT BHARATNXT WAVE</span>
+
+      <h1>
+        Let's Build Your Business
+        <span>Together.</span>
+      </h1>
+
+      <p>
+        Have a business idea, need professional guidance or want to
+        explore our services? Connect with our team. We're here to
+        understand your requirements.
+      </p>
+
+      <a href="#contact-details" class="contact-hero-btn">
+        Get in Touch
+      </a>
+    </div>
+
+    <div class="contact-hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+        alt="Business professionals collaborating in an office"
+        fetchpriority="high">
+    </div>
+  </section>
+
+  <!-- CONTACT FORM AND DETAILS -->
+  <section class="contact-main section-container" id="contact-details">
+
+    <div class="contact-form-wrapper">
+      <span class="section-tag">SEND US AN ENQUIRY</span>
+
+      <h2>Tell Us About Your Requirements</h2>
+
+      <p class="form-description">
+        Fill in the form below and our team can get in touch
+        regarding your enquiry.
+      </p>
+
+      <form class="contact-form" (submit)="onSubmit($event)">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="Enter your phone number"
+              autocomplete="tel"
+              pattern="[0-9+() -]{7,20}"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <select id="subject" name="subject" required>
+              <option value="">Select a service</option>
+              <option value="Company Registration & Compliance">
+                Company Registration & Compliance
+              </option>
+              <option value="Certificate & Registration">
+                Certificate & Registration
+              </option>
+              <option value="Government Grants">
+                Government Grants
+              </option>
+              <option value="Private Lending">
+                Private Lending
+              </option>
+              <option value="Digital Marketing">
+                Digital Marketing
+              </option>
+              <option value="General Enquiry">
+                General Enquiry
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Message *</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Tell us how we can help you..."
+            required></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="contact-submit-btn"
+          [disabled]="isSubmitting">
+
+          {{ isSubmitting ? 'Submitting...' : 'Submit Enquiry' }}
+
+        </button>
+
+      </form>
+    </div>
+
+    <!-- CONTACT INFORMATION -->
+    <aside class="contact-info">
+
+      <span class="section-tag">CONTACT INFORMATION</span>
+
+      <h2>Let's Connect</h2>
+
+      <p class="contact-info-intro">
+        Reach out to BharatNXT Wave through the following
+        contact details.
+      </p>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">☎</div>
+        <div>
+          <h3>Call Us</h3>
+          <a href="tel:+918595555756">+91-8595555756</a>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">✉</div>
+        <div>
+          <h3>Email Us</h3>
+          <a href="mailto:info@bharatnxtwave.com">
+            info@bharatnxtwave.com
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">⌖</div>
+        <div>
+          <h3>Head Office – Noida</h3>
+          <p>
+            Office No. 102, First Floor, H-180,
+            H Block, Sector 63, Noida,
+            Uttar Pradesh – 201309.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">⌖</div>
+        <div>
+          <h3>Jaipur Office</h3>
+          <p>
+            303, Third Floor, Shree G D Tower,
+            Plot No. 3/99, Neel Kanth Colony,
+            Ajmer Road, Jaipur – 302021.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-info-note">
+        <strong>Business Growth Starts with a Conversation.</strong>
+        <p>
+          Connect with our team to discuss your business requirements
+          and explore suitable solutions.
+        </p>
+      </div>
+
+    </aside>
+
+  </section>
+
+  <!-- OFFICE LOCATIONS -->
+  <section class="contact-offices">
+    <div class="section-container">
+
+      <div class="section-heading">
+        <span class="section-tag">OUR LOCATIONS</span>
+        <h2>Visit Our Offices</h2>
+        <p>
+          Connect with BharatNXT Wave at our office locations.
+        </p>
+      </div>
+
+      <div class="office-grid">
+
+        <article class="office-card">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85"
+            alt="Modern office building"
+            loading="lazy">
+
+          <div class="office-card-content">
+            <span>HEAD OFFICE</span>
+            <h3>Noida, Uttar Pradesh</h3>
+            <p>
+              Sector 63, Noida, Uttar Pradesh – 201309.
+            </p>
+          </div>
+        </article>
+
+        <article class="office-card">
+          <img
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+            alt="Professional office workspace"
+            loading="lazy">
+
+          <div class="office-card-content">
+            <span>BRANCH OFFICE</span>
+            <h3>Jaipur, Rajasthan</h3>
+            <p>
+              Ajmer Road, Jaipur, Rajasthan – 302021.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="contact-final-cta">
+    <div class="section-container">
+      <span class="section-tag">BHARATNXT WAVE</span>
+
+      <h2>Your Business Journey Deserves the Right Support.</h2>
+
+      <p>
+        Let's discuss your ideas, requirements and plans for growth.
+      </p>
+
+      <a href="#contact-details" class="contact-hero-btn">
+        Send an Enquiry
+      </a>
+    </div>
+  </section>
+
+</main>
