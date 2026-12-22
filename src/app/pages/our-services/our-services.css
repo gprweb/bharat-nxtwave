@@ -602,3 +602,27 @@
     transition: none !important;
   }
 }
+
+.service-detail-image {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+}
+
+.service-detail-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.service-detail-card:hover .service-detail-image img {
+  transform: scale(1.06);
+}
+
+.service-detail-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}

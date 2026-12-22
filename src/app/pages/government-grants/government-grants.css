@@ -1,0 +1,423 @@
+
+:host {
+  display: block;
+}
+
+.grants-page {
+  background: #ffffff;
+  color: #263126;
+  overflow: hidden;
+}
+
+/* COMMON */
+
+.section-tag {
+  display: inline-block;
+  color: #b8502c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.section-heading {
+  max-width: 780px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.section-heading h2,
+.grants-intro h2,
+.audience-content h2,
+.grants-cta h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0 0 18px;
+}
+
+.section-heading p,
+.grants-intro p,
+.grants-cta p {
+  color: #687268;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* HERO */
+
+.grants-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  padding: 90px 8%;
+  background: #f7f8f4;
+}
+
+.grants-hero-content h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 0 0 22px;
+  color: #263126;
+}
+
+.grants-hero-content h1 span {
+  display: block;
+  color: #457522;
+}
+
+.grants-hero-content p {
+  max-width: 580px;
+  color: #657064;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.grants-hero-image {
+  height: 430px;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.grants-hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 25px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.btn-primary {
+  background: #b8502c;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #963d20;
+  transform: translateY(-3px);
+}
+
+.btn-secondary {
+  border: 1px solid #457522;
+  color: #457522;
+}
+
+.btn-secondary:hover {
+  background: #457522;
+  color: #ffffff;
+}
+
+/* INTRO */
+
+.grants-intro {
+  max-width: 880px;
+  margin: auto;
+  padding: 90px 25px;
+  text-align: center;
+}
+
+.grants-intro p {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* SERVICES */
+
+.grant-services {
+  padding: 85px 8%;
+  background: #f7f8f4;
+}
+
+.grant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.grant-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e8ebe4;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.grant-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(35, 65, 25, 0.09);
+  border-color: #457522;
+}
+
+.grant-card > img {
+  width: 100%;
+  height: 210px;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.grant-card:hover > img {
+  transform: scale(1.05);
+}
+
+.grant-card-content {
+  padding: 25px 28px 30px;
+}
+
+.service-number {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f8eee9;
+  color: #b8502c;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.grant-card h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  color: #263126;
+  margin: 0 0 12px;
+}
+
+.grant-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #687268;
+  margin: 0;
+}
+
+/* AUDIENCE */
+
+.grants-audience {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 90px 8%;
+}
+
+.audience-image {
+  height: 420px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.audience-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.audience-content ul {
+  padding: 0;
+  margin: 25px 0 0;
+  list-style: none;
+}
+
+.audience-content li {
+  position: relative;
+  padding: 13px 10px 13px 32px;
+  color: #596458;
+  font-size: 14px;
+  line-height: 1.7;
+  border-bottom: 1px solid #edf0e9;
+}
+
+.audience-content li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #457522;
+  font-weight: 800;
+}
+
+/* PROCESS */
+
+.grants-process {
+  padding: 90px 8%;
+  background: #f7f8f4;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.process-item {
+  padding: 25px;
+  border-left: 3px solid #457522;
+  background: #ffffff;
+}
+
+.process-item > span {
+  color: #b8502c;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.process-item h3 {
+  color: #263126;
+  font-size: 18px;
+  margin: 15px 0 10px;
+}
+
+.process-item p {
+  color: #687268;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* CTA */
+
+.grants-cta {
+  padding: 85px 25px;
+  text-align: center;
+  background: #263b25;
+  color: #ffffff;
+}
+
+.grants-cta .section-tag {
+  color: #e6a184;
+}
+
+.grants-cta h2 {
+  color: #ffffff;
+}
+
+.grants-cta p {
+  max-width: 650px;
+  margin: 0 auto 28px;
+  color: #e0e7dc;
+}
+
+/* DISCLAIMER */
+
+.grants-disclaimer {
+  padding: 25px 8%;
+  background: #f7f8f4;
+}
+
+.grants-disclaimer p {
+  max-width: 1100px;
+  margin: auto;
+  color: #687268;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .grants-hero {
+    grid-template-columns: 1fr;
+    padding: 70px 6%;
+    gap: 35px;
+  }
+
+  .grants-hero-image {
+    height: 350px;
+  }
+
+  .grant-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grants-audience {
+    gap: 35px;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .grants-hero {
+    padding: 55px 6%;
+  }
+
+  .grants-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .grants-hero-content p {
+    font-size: 14px;
+  }
+
+  .grants-hero-image {
+    height: 260px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .grants-intro,
+  .grants-process {
+    padding: 65px 6%;
+  }
+
+  .grant-services {
+    padding: 65px 6%;
+  }
+
+  .grant-grid,
+  .grants-audience,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .audience-image {
+    height: 270px;
+  }
+
+  .section-heading {
+    margin-bottom: 35px;
+  }
+
+  .grants-cta {
+    padding: 65px 6%;
+  }
+
+  .grants-disclaimer {
+    padding: 22px 6%;
+  }
+}
