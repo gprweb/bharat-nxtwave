@@ -2,7 +2,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { GoogleReviews } from '../../services/google-reviews';
-import { HttpClient } from '@angular/common/http';
+
 
 @Component({
   selector: 'app-home',
@@ -14,7 +14,6 @@ import { HttpClient } from '@angular/common/http';
 export class Home implements OnInit {
 
   private googleReviewsService = inject(GoogleReviews);
-  private http = inject(HttpClient);
 
   isSubmitting = false;
 
@@ -29,7 +28,7 @@ export class Home implements OnInit {
     });
   }
 
-  onSubmit(event: Event): void {
+  async onSubmit(event: Event): Promise<void> {
     event.preventDefault();
 
     const form = event.target as HTMLFormElement;
@@ -45,25 +44,34 @@ export class Home implements OnInit {
 
     this.isSubmitting = true;
 
-    this.http.post(
-      'https://judy-removal-highlights-midlands.trycloudflare.com/api/ContactEnquiries',
-      enquiry
-    ).subscribe({
-      next: (response: any) => {
-        alert(response.message);
-        form.reset();
-        this.isSubmitting = false;
-      },
-      error: (error) => {
-        console.error('CONTACT API ERROR:', error);
+    try {
+      await fetch(
+        'https://script.google.com/macros/s/AKfycbx2fjRgFrXNawKTexhp9Sia_a0WqybK7hI3LNgn96h-MvkSB1FtAqCTHz2_a2ik3y8R/exec',
+        {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(enquiry)
+        }
+      );
 
-        alert(
-          error.error?.message ||
-          'Unable to submit your enquiry. Please try again.'
-        );
+      alert('Enquiry sent. Please check your Google Sheet to confirm it was received.');
+      form.reset();
 
-        this.isSubmitting = false;
-      }
+    } catch (error) {
+      console.error('CONTACT FORM ERROR:', error);
+      alert('Unable to send your enquiry. Please try again.');
+    } finally {
+      this.isSubmitting = false;
+    }
+  }
+
+  scrollToContact(): void {
+    document.getElementById('contact')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
     });
   }
 
