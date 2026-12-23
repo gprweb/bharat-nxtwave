@@ -4938,3 +4938,8 @@
     padding: 13px;
   }
 }
+
+.whatsapp-float { right: 0.8rem; bottom: 0.8rem; width: 48px; height: 48px; }
+.whatsapp-float { position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 40; display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid var(--paper); border-radius: 50%; background: #25d366; box-shadow: 0 10px 24px rgba(23, 37, 43, 0.2); transition: transform var(--transition); }
+.whatsapp-float:hover { transform: translateY(-4px) rotate(-4deg); }
+.wa-logo { width: 68%; height: 68%; object-fit: contain; }
